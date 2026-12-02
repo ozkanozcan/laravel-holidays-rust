@@ -1,0 +1,45 @@
+[package]
+name = "laravel-holidays"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Public holidays and business days for Laravel Rust: rule-based calendars for 26 countries, with a framework-independent core"
+repository = "https://github.com/ozkanozcan/laravel-holidays-rust"
+documentation = "https://docs.rs/laravel-holidays"
+readme = "README.md"
+keywords = ["laravel", "holidays", "calendar", "business-days", "ozsuite"]
+categories = ["date-and-time", "web-programming"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["laravel"]
+# Serialize `Holiday`, `HolidayKind` and `Country` with serde.
+serde = ["dep:serde", "jiff/serde"]
+# The Laravel Rust integration: config section, service provider, `BusinessDay` rule and `holidays:list`.
+laravel = ["dep:laravel-rust", "serde"]
+# Template functions (`is_holiday`, `is_business_day`, `holiday_name`) for MiniJinja views.
+minijinja = ["laravel", "laravel-rust/minijinja"]
+
+[dependencies]
+# The same date library laravel-rust uses, so applications compile one copy.
+jiff = { version = "1", default-features = false, features = ["std"] }
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+thiserror = "2"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "calendar"
+
+[[example]]
+name = "laravel"
+required-features = ["laravel"]
