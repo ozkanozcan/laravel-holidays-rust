@@ -1,5 +1,5 @@
 use ::laravel::context::Context;
-use ::laravel::validation::{Field, InputValue, Message, RuleError, ValidationRule};
+use ::laravel::validation::{Field, Message, RuleError, ValidationRule};
 use jiff::civil::Date;
 
 use crate::calendar::Calendar;
@@ -70,9 +70,10 @@ fn date_of(field: &Field<'_>) -> Result<Option<Date>, RuleError> {
     };
 
     let Some(text) = value.as_str().map(str::trim) else {
-        return match value {
-            InputValue::Null => Ok(None),
-            _ => Err(field.reject(NOT_A_DATE)),
+        return if value.is_null() {
+            Ok(None)
+        } else {
+            Err(field.reject(NOT_A_DATE))
         };
     };
 
